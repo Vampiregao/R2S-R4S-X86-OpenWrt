@@ -17,6 +17,7 @@ jobs:
       uses: actions/checkout@v4
       with:
         persist-credentials: false
+        ref: 2326394eef0c5ecbc78b162d741ac8c473a6e614
     - name: Show system
       run: |
         echo -e "Total CPU cores\t: $(nproc)"
