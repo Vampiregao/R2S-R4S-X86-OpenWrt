@@ -25,6 +25,7 @@ lienol_packages https://github.com/Lienol/openwrt-packages.git 66ba43293e01c6f2f
 dragino2 https://github.com/QiuSimons/dragino2-teasiu.git b6f78b97e7fa3a706e7554102c913603f0f1484c
 tencent_ddns https://github.com/Tencent-Cloud-Plugins/tencentcloud-openwrt-plugin-ddns.git 537a537436663cb1595a49db44989fac4314d83c
 sundaqiang_packages https://github.com/sundaqiang/openwrt-packages.git dc20a6e00ba57b9ff89ed2734bcc1c26e4bedff3
+openclash https://github.com/vernesong/OpenClash.git a1b1162fe160792d03c1c4b7f83e5bfa394c0840
 PACKAGE_SOURCES
 
 source_cache=$(mktemp -d) || exit 1
@@ -180,7 +181,7 @@ git_export immortalwrt package/lean/pandownload-fake-server package/lean/pandown
 #oled
 git clone -b master --depth 1 https://github.com/NateLol/luci-app-oled.git package/new/luci-app-oled
 #网易云解锁
-git clone --depth 1 https://github.com/immortalwrt/luci-app-unblockneteasemusic.git package/new/UnblockNeteaseMusic
+git_export immortalwrt package/ctcgfw/luci-app-unblockneteasemusic package/new/UnblockNeteaseMusic
 #定时重启
 git_export lede package/lean/luci-app-autoreboot package/lean/luci-app-autoreboot
 #argon主题
@@ -201,8 +202,8 @@ git_export passwall chinadns-ng package/new/chinadns-ng
 git_export qiuz_packages mos-chinadns package/new/mos-chinadns
 git_export qiuz_packages luci-app-moschinadns package/new/luci-app-moschinadns
 #VSSR
-git clone -b master --depth 1 https://github.com/jerrykuku/luci-app-vssr.git package/lean/luci-app-vssr
-git clone -b master --depth 1 https://github.com/jerrykuku/lua-maxminddb.git package/lean/lua-maxminddb
+git_export immortalwrt package/ctcgfw/luci-app-vssr package/lean/luci-app-vssr
+git_export immortalwrt package/ctcgfw/lua-maxminddb package/lean/lua-maxminddb
 sed -i 's,default n,default y,g' package/lean/luci-app-vssr/Makefile
 sed -i '/V2ray:v2ray/d' package/lean/luci-app-vssr/Makefile
 sed -i '/plugin:v2ray/d' package/lean/luci-app-vssr/Makefile
@@ -284,7 +285,7 @@ git clone -b master --depth 1 https://github.com/brvphoenix/luci-app-wrtbwmon.gi
 #流量监管
 git_export lede package/lean/luci-app-netdata package/lean/luci-app-netdata
 #OpenClash
-git clone -b master --depth 1 https://github.com/vernesong/OpenClash.git package/new/luci-app-openclash
+git_export openclash luci-app-openclash package/new/luci-app-openclash
 #SeverChan
 git clone -b master --depth 1 https://github.com/tty228/luci-app-serverchan.git package/new/luci-app-serverchan
 #SmartDNS
