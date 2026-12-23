@@ -26,6 +26,8 @@ dragino2 https://github.com/QiuSimons/dragino2-teasiu.git b6f78b97e7fa3a706e7554
 tencent_ddns https://github.com/Tencent-Cloud-Plugins/tencentcloud-openwrt-plugin-ddns.git 537a537436663cb1595a49db44989fac4314d83c
 sundaqiang_packages https://github.com/sundaqiang/openwrt-packages.git dc20a6e00ba57b9ff89ed2734bcc1c26e4bedff3
 openclash https://github.com/vernesong/OpenClash.git a1b1162fe160792d03c1c4b7f83e5bfa394c0840
+luci_theme_argon https://github.com/jerrykuku/luci-theme-argon.git e8c3cb7d98ed172568f81a1a32021325336d3dfb
+luci_app_argon_config https://github.com/jerrykuku/luci-app-argon-config.git 92d63919cace3f934f06513b6f530e9201d03c78
 PACKAGE_SOURCES
 
 source_cache=$(mktemp -d) || exit 1
@@ -192,8 +194,8 @@ git_export immortalwrt package/ctcgfw/luci-app-unblockneteasemusic package/new/U
 #定时重启
 git_export lede package/lean/luci-app-autoreboot package/lean/luci-app-autoreboot
 #argon主题
-git clone -b master --depth 1 https://github.com/jerrykuku/luci-theme-argon.git package/new/luci-theme-argon
-git clone -b master --depth 1 https://github.com/jerrykuku/luci-app-argon-config.git package/new/luci-app-argon-config
+git_export luci_theme_argon . package/new/luci-theme-argon
+git_export luci_app_argon_config . package/new/luci-app-argon-config
 #edge主题
 git clone -b master --depth 1 https://github.com/garypang13/luci-theme-edge.git package/new/luci-theme-edge
 #AdGuard
@@ -210,6 +212,10 @@ git_export qiuz_packages mos-chinadns package/new/mos-chinadns
 git_export qiuz_packages luci-app-moschinadns package/new/luci-app-moschinadns
 #VSSR
 git_export immortalwrt package/ctcgfw/luci-app-vssr package/lean/luci-app-vssr
+# Lean packages the SSR check and redir executables together.
+sed -i -e 's/+shadowsocksr-libev-ssr-check +shadowsocksr-libev-ssr-redir/+shadowsocksr-libev-alt/' \
+       -e 's/:shadowsocksr-libev-ssr-server/:shadowsocksr-libev-server/' \
+       package/lean/luci-app-vssr/Makefile || exit 1
 git_export immortalwrt package/ctcgfw/lua-maxminddb package/lean/lua-maxminddb
 sed -i 's,default n,default y,g' package/lean/luci-app-vssr/Makefile
 sed -i '/V2ray:v2ray/d' package/lean/luci-app-vssr/Makefile
