@@ -14,6 +14,68 @@ checkout_source() {
 checkout_source https://github.com/openwrt/openwrt.git a75520c678506575ec61ab6c9925364983c5be36 openwrt
 checkout_source https://github.com/NoTengoBattery/openwrt.git bc63796ffa608e8cbb5f79d429e78ad404c3260b NoTengoBattery
 
+# Backport the 21.02 host version checks for Jammy's GCC 11 and Python 3.10.
+patch -d openwrt -p1 <<'HOST_PREREQUISITES'
+--- a/include/prereq-build.mk
++++ b/include/prereq-build.mk
+@@ -27,5 +27,5 @@
+-$(eval $(call SetupHostCommand,gcc, \
+-	Please install the GNU C Compiler (gcc) 4.8 or later, \
+-	$(CC) -dumpversion | grep -E '^(4\.[8-9]|[5-9]\.?|10\.?)', \
+-	gcc -dumpversion | grep -E '^(4\.[8-9]|[5-9]\.?|10\.?)', \
+-	gcc --version | grep -E 'Apple.(LLVM|clang)' ))
++$(eval $(call SetupHostCommand,gcc, \
++	Please install the GNU C Compiler (gcc) 4.8 or later, \
++	$(CC) -dumpversion | grep -E '^(4\.[8-9]|[5-9]\.?|1[0-9]\.?)', \
++	gcc -dumpversion | grep -E '^(4\.[8-9]|[5-9]\.?|1[0-9]\.?)', \
++	gcc --version | grep -E 'Apple.(LLVM|clang)' ))
+@@ -39,5 +39,5 @@
+-$(eval $(call SetupHostCommand,g++, \
+-	Please install the GNU C++ Compiler (g++) 4.8 or later, \
+-	$(CXX) -dumpversion | grep -E '^(4\.[8-9]|[5-9]\.?|10\.?)', \
+-	g++ -dumpversion | grep -E '^(4\.[8-9]|[5-9]\.?|10\.?)', \
+-	g++ --version | grep -E 'Apple.(LLVM|clang)' ))
++$(eval $(call SetupHostCommand,g++, \
++	Please install the GNU C++ Compiler (g++) 4.8 or later, \
++	$(CXX) -dumpversion | grep -E '^(4\.[8-9]|[5-9]\.?|1[0-9]\.?)', \
++	g++ -dumpversion | grep -E '^(4\.[8-9]|[5-9]\.?|1[0-9]\.?)', \
++	g++ --version | grep -E 'Apple.(LLVM|clang)' ))
+@@ -144,7 +144,9 @@
+-$(eval $(call SetupHostCommand,python,Please install Python >= 3.5, \
+-	python3.9 -V 2>&1 | grep 'Python 3', \
+-	python3.8 -V 2>&1 | grep 'Python 3', \
+-	python3.7 -V 2>&1 | grep 'Python 3', \
+-	python3.6 -V 2>&1 | grep 'Python 3', \
+-	python3.5 -V 2>&1 | grep 'Python 3', \
+-	python3 -V 2>&1 | grep -E 'Python 3\.[5-9]\.?'))
++$(eval $(call SetupHostCommand,python,Please install Python >= 3.5, \
++	python3.11 -V 2>&1 | grep 'Python 3', \
++	python3.10 -V 2>&1 | grep 'Python 3', \
++	python3.9 -V 2>&1 | grep 'Python 3', \
++	python3.8 -V 2>&1 | grep 'Python 3', \
++	python3.7 -V 2>&1 | grep 'Python 3', \
++	python3.6 -V 2>&1 | grep 'Python 3', \
++	python3.5 -V 2>&1 | grep 'Python 3', \
++	python3 -V 2>&1 | grep -E 'Python 3\.([5-9]|[0-9][0-9])\.?'))
+@@ -152,7 +154,9 @@
+-$(eval $(call SetupHostCommand,python3,Please install Python >= 3.5, \
+-	python3.9 -V 2>&1 | grep 'Python 3', \
+-	python3.8 -V 2>&1 | grep 'Python 3', \
+-	python3.7 -V 2>&1 | grep 'Python 3', \
+-	python3.6 -V 2>&1 | grep 'Python 3', \
+-	python3.5 -V 2>&1 | grep 'Python 3', \
+-	python3 -V 2>&1 | grep -E 'Python 3\.[5-9]\.?'))
++$(eval $(call SetupHostCommand,python3,Please install Python >= 3.5, \
++	python3.11 -V 2>&1 | grep 'Python 3', \
++	python3.10 -V 2>&1 | grep 'Python 3', \
++	python3.9 -V 2>&1 | grep 'Python 3', \
++	python3.8 -V 2>&1 | grep 'Python 3', \
++	python3.7 -V 2>&1 | grep 'Python 3', \
++	python3.6 -V 2>&1 | grep 'Python 3', \
++	python3.5 -V 2>&1 | grep 'Python 3', \
++	python3 -V 2>&1 | grep -E 'Python 3\.([5-9]|[0-9][0-9])\.?'))
+HOST_PREREQUISITES
+
 cat > openwrt/feeds.conf.default <<'FEEDS'
 src-git packages https://github.com/openwrt/packages.git^681eced8ba5185c91a8bc43f31baa6cb14bfec24
 src-git luci https://github.com/openwrt/luci.git^d6947c9d216a0dd0f450082bc6c58ee2f59aaeec
