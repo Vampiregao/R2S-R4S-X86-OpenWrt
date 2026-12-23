@@ -134,5 +134,7 @@ jobs:
         GH_REPO: ${{ github.repository }}
         RELEASE_TAG: ${{ steps.assemble_artifact.outputs.release_tag }}
       run: |
-        gh release create "$RELEASE_TAG" "./artifact.zip#${RELEASE_TAG}-ROM.zip" \
+        asset="./${RELEASE_TAG}-ROM.zip"
+        mv ./artifact.zip "$asset"
+        gh release create "$RELEASE_TAG" "$asset" \
           --target "$GITHUB_SHA" --title "自动发布 $RELEASE_TAG" --notes ""
