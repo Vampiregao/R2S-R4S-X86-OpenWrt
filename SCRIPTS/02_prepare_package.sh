@@ -42,10 +42,15 @@ git_export() {
         git -C "$cache" fetch --quiet --depth=1 --no-tags "${source_urls[$name]}" "$revision" || exit 1
     fi
 
+    local tree="$revision"
+    if [[ "$source" != "." ]]; then
+        tree="$revision:$source"
+    fi
+
     printf 'Importing %s:%s at %s\n' "$name" "$source" "$revision"
     if ! (set -o pipefail
           mkdir -p -- "$destination" &&
-          git -C "$cache" archive "$revision:$source" | tar -x -C "$destination"); then
+          git -C "$cache" archive "$tree" | tar -xf - -C "$destination"); then
         printf 'Failed to import %s:%s at %s\n' "$name" "$source" "$revision" >&2
         exit 1
     fi
