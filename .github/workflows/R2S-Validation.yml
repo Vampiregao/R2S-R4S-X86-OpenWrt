@@ -17,7 +17,7 @@ jobs:
       uses: actions/checkout@v4
       with:
         persist-credentials: false
-        ref: 2326394eef0c5ecbc78b162d741ac8c473a6e614
+        ref: acd128c48ed0c64a701e5318c0b9ea51e7588a7c
     - name: Show system
       run: |
         echo -e "Total CPU cores\t: $(nproc)"
@@ -67,6 +67,15 @@ jobs:
         cd openwrt
         mv ../SEED/R2S/config.seed .config
         make defconfig
+        for setting in TARGET_rockchip_armv8_DEVICE_friendlyarm_nanopi-r2s \
+                       PACKAGE_luci-app-vssr PACKAGE_luci-app-unblockneteasemusic \
+                       PACKAGE_luci-app-openclash PACKAGE_luci-app-compressed-memory \
+                       PACKAGE_luci-theme-argon PACKAGE_luci-app-argon-config; do
+          if ! grep -Fxq "CONFIG_$setting=y" .config; then
+            echo "::error::R2S config lost CONFIG_$setting=y"
+            exit 1
+          fi
+        done
 
     - name: Smart chmod
       run: |
