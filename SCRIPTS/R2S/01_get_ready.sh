@@ -1,5 +1,5 @@
 #!/bin/bash
-set -e
+set -eo pipefail
 
 checkout_source() {
     local url=$1 revision=$2 destination=$3
@@ -75,6 +75,11 @@ patch -d openwrt -p1 <<'HOST_PREREQUISITES'
 +	python3.5 -V 2>&1 | grep 'Python 3', \
 +	python3 -V 2>&1 | grep -E 'Python 3\.([5-9]|[0-9][0-9])\.?'))
 HOST_PREREQUISITES
+
+# OpenWrt 21.02's m4 update supports the glibc used by the Jammy runner.
+curl --fail --silent --show-error --location \
+    https://github.com/openwrt/openwrt/commit/aa2d61eced0f63105fe663f65d4fc542c6da4aed.patch |
+    patch -d openwrt -p1
 
 cat > openwrt/feeds.conf.default <<'FEEDS'
 src-git packages https://github.com/openwrt/packages.git^681eced8ba5185c91a8bc43f31baa6cb14bfec24
