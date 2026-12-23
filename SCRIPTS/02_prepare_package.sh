@@ -109,9 +109,16 @@ git_export immortalwrt tools/upx tools/upx
 git_export immortalwrt tools/ucl tools/ucl
 #luci-app-compressed-memory
 #wget -O- https://patch-diff.githubusercontent.com/raw/openwrt/openwrt/pull/2840.patch | patch -p1
-wget -O- https://github.com/NoTengoBattery/openwrt/commit/40f1d5.patch | patch -p1
-wget -O- https://github.com/NoTengoBattery/openwrt/commit/a83a0b.patch | patch -p1
-wget -O- https://github.com/NoTengoBattery/openwrt/commit/6d5fb4.patch | patch -p1
+(
+    set -eo pipefail
+    for commit in 40f1d53978deecfb21817644ed79b4801219de92 \
+                  a83a0ba3ed7ebd840cba5f09c89a8c16f48d0a26 \
+                  6d5fb463deb7dc074c032ba96f5795c1cdee03aa; do
+        curl --fail --silent --show-error --location \
+            "https://github.com/NoTengoBattery/openwrt/commit/$commit.patch" |
+            patch -p1
+    done
+) || exit 1
 mkdir ./package/new
 cp -rf ../NoTengoBattery/feeds/luci/applications/luci-app-compressed-memory ./package/new/luci-app-compressed-memory
 sed -i 's,include ../..,include $(TOPDIR)/feeds/luci,g' ./package/new/luci-app-compressed-memory/Makefile
